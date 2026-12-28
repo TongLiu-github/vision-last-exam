@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-bird-species-001"
+version = "0.1.0"
+description = "Fine-grained species identification of four small passerines from single still photographs"
+keywords = ["vle", "bio", "fine-grained", "bird", "multi-image"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "I. Micro-Perception"
+modality = "multi_image"
+source_platform = "web_photographs"
+source_id = "bird-species-contributor-set-001"
+source_license = "ebid and wildbirdgallery"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 4
+image_resolution = "202x118 to 903x682"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 4 species are identified correctly"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
