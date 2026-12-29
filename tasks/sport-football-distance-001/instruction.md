@@ -28,4 +28,4 @@ Write a regular UTF-8 JSON file at `/workspace/answer.json` (maximum 4096 bytes)
 
 Use a JSON integer (1, 2 or 3) for `q1` and a finite, nonnegative JSON number for `q2`. Do not quote the numbers or include units. Key names are exact, including whitespace.
 
-The score is **1** only if the clip number is correct **and** the distance estimate is within **±3.00 m** of the official longest distance, including both endpoints. The verifier compares values before rounding. All other submissions score **0**.
+The score is **1** only if the clip number is correct **and** the distance estimate is within **±2.50 m** of the official longest distance, including both endpoints. The verifier compares values before rounding. All other submissions score **0**.

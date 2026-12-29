@@ -48,14 +48,15 @@ class GradingTests(unittest.TestCase):
         self.check(0)
 
     def test_endpoints_and_number_formats(self):
-        for value in ("72.35", "78.35", "75", "7.235e1", "7835e-2", "75.3500"):
+        for value in ("72.85", "77.85", "75", "7.285e1", "7785e-2", "75.3500"):
             with self.subTest(value=value):
                 report = self.check(1, '{"q2":' + value + ',"q1":3}')
-                self.assertEqual(report["q2"]["tolerance_m"], "3.00")
+                self.assertEqual(report["q2"]["tolerance_m"], "2.50")
 
     def test_never_round(self):
-        for value in ("72.3499999999999999999999999999999999999",
-                      "78.3500000000000000000000000000000000001", "72.34", "78.36"):
+        for value in ("72.8499999999999999999999999999999999999",
+                      "77.8500000000000000000000000000000000001", "72.84", "77.86",
+                      "72.35", "78.35"):
             with self.subTest(value=value):
                 report = self.check(0, '{"q1":3,"q2":' + value + '}')
                 self.assertFalse(report["q2"]["pass"])

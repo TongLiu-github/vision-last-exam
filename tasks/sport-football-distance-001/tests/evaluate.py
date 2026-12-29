@@ -8,7 +8,7 @@ from decimal import Decimal, DecimalException, MAX_EMAX, MIN_EMIN, localcontext
 from pathlib import Path
 
 MAX_BYTES = 4096
-TOLERANCE = Decimal("3.00")
+TOLERANCE = Decimal("2.50")
 
 
 def unique_keys(pairs):

@@ -25,7 +25,7 @@ video_fps = 50
 video_duration_sec = 7.82
 clip_frame_counts = [115, 136, 140]
 clip_durations_sec = [2.30, 2.72, 2.80]
-reward_rule = "1 iff the clip index is correct and the absolute distance error is at most 3.00 m inclusive, before rounding. Invalid submissions score 0."
+reward_rule = "1 iff the clip index is correct and the absolute distance error is at most 2.50 m inclusive, before rounding. Invalid submissions score 0."
 
 [agent]
 timeout_sec = 7200
