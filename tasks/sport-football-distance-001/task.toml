@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-football-distance-001"
+version = "0.1.0"
+description = "Identify the longest of three football drop kicks and estimate its distance from silent clips ending near contact."
+keywords = ["vle", "sport", "football", "drop kick", "motion analysis", "distance estimation"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "YouTube"
+source_id = "wRtF6BeFTgw"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "public_broadcast_exception"
+audio_removed = true
+video_resolution = "1280x720"
+video_fps = 50
+# Total across three clips, in the order used in the prompt.
+video_duration_sec = 7.82
+clip_frame_counts = [115, 136, 140]
+clip_durations_sec = [2.30, 2.72, 2.80]
+reward_rule = "1 iff the clip index is correct and the absolute distance error is at most 3.00 m inclusive, before rounding. Invalid submissions score 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
